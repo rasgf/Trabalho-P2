@@ -13,7 +13,7 @@ Apesar de ser entregue como parte de um trabalho acadêmico (que solicitou uma e
 Para iniciar a aplicação em conjunto com o banco de dados principal, basta rodar o comando:
 
 ```bash
-docker-compose up -d --build
+docker compose up -d --build
 ```
 A API estará acessível em `http://localhost:8000`. Acesse `http://localhost:8000/docs` para interagir com o Swagger/OpenAPI e testar os endpoints de CRUD.
 
@@ -26,7 +26,7 @@ O projeto contém uma suíte de testes que avalia o comportamento da API simulan
 ### 1. Subir o banco de teste com Docker
 É obrigatório subir um banco de dados efêmero separado, dedicado exclusivamente aos testes, antes de executá-los:
 ```bash
-docker-compose up -d db_test
+docker compose up -d db_test
 ```
 *(Opcional: aguarde alguns segundos para que o banco inicialize completamente ou verifique se está "healthy").*
 
