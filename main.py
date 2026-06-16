@@ -44,10 +44,13 @@ class RegistroPosturaResponse(BaseModel):
 # -------------------------------------
 # INICIALIZAÇÃO DA API
 # -------------------------------------
-# Cria as tabelas se não existirem
-Base.metadata.create_all(bind=engine)
-
 app = FastAPI(title="API Monitoramento de Postura")
+
+@app.on_event("startup")
+def startup_event():
+    # Cria as tabelas se não existirem (apenas fora do ambiente de testes)
+    if not os.getenv("TESTING"):
+        Base.metadata.create_all(bind=engine)
 
 # Dependência para pegar a sessão do banco
 def get_db():
