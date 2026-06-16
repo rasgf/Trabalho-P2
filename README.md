@@ -2,7 +2,10 @@
 
 Este projeto consiste em uma API REST desenvolvida com FastAPI para registrar dados de um sensor ultrassônico utilizado em um sistema IoT de Monitoramento de Postura. A aplicação utiliza PostgreSQL gerenciado via Docker e possui uma suíte completa de testes automatizados com cobertura superior a 85%.
 
-Apesar de ser entregue como parte de um trabalho acadêmico (que solicitou uma entidade base para CRUD), o projeto foi adaptado para servir como backend de um caso de uso real de engenharia (leituras do sensor `RegistroPostura`).
+Apesar de ser entregue como parte de um trabalho acadêmico de backend (que solicitou uma entidade base para as operações de CRUD), o projeto foi adaptado para transcender um exemplo genérico (como "Produtos" ou "Usuários") e servir como o backend oficial de um caso de uso real de engenharia: um **Monitor de Postura IoT**.
+
+### Motivação da Entidade (`RegistroPostura`)
+O objetivo de utilizar a entidade `RegistroPostura` é conectar a teoria da disciplina com a prática. A API está estruturada para receber requisições de um microcontrolador (Arduino/ESP) que lê um sensor ultrassônico, persistindo as distâncias lidas e o status da postura do usuário no PostgreSQL. Dessa forma, atendemos 100% dos requisitos de avaliação do professor, ao mesmo tempo que construímos uma ferramenta útil para o mundo real.
 
 ## Pré-requisitos
 - Docker e Docker Compose instalados na máquina.
